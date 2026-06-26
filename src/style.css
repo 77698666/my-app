@@ -1,0 +1,85 @@
+@import "tailwindcss";
+
+/* Element Plus 变量覆盖 */
+:root {
+  --el-color-primary: #2563eb;
+  --el-border-radius-base: 8px;
+  --el-font-size-base: 14px;
+}
+
+html {
+  font-size: 16px;
+  line-height: 1.5;
+  overscroll-behavior: none;
+  height: 100%;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Segoe UI', Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  color: #111827;
+  background-color: #ffffff;
+  margin: 0;
+  padding: 0;
+  overscroll-behavior: none;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+#app {
+  height: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* =============================================
+   修复 Tailwind CSS v4 preflight 对 Element Plus 弹层的影响
+
+   核心问题：Tailwind preflight 会重置 display 属性，
+   而 Element Plus 用 v-show（inline display:none）控制弹窗显隐。
+   如果 CSS 用 !important 覆盖 display，会导致隐藏态失效。
+
+   解决方案：不覆盖 .el-overlay 的 display，
+   只修复其子元素的定位和对齐方式。
+   ============================================= */
+
+/* 遮罩层内部容器：当 overlay 可见时确保内容居中 */
+.el-overlay .el-overlay-dialog {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+}
+
+/* MessageBox 遮罩层 */
+.is-message-box .el-overlay-message-box {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* MessageBox 本体 */
+.el-message-box {
+  margin: 0;
+}
+
+/* ElMessage 提示 */
+.el-message {
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+}
